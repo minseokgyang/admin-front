@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <title>add products</title>
+</head>
+<body class="p-4">
+  <h3 class="mb-3">신규 상품 추가</h3>
+
+  <form id="addProductForm" class="row g-3">
+    <div class="col-md-3">
+      <select class="form-select" id="category" required>
+        <option value="" selected disabled>카테고리 선택</option>
+        <option value="상의">상의</option>
+        <option value="하의">하의</option>
+        <option value="신발">신발</option>
+        <option value="패션잡화">패션잡화</option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <input type="text" class="form-control" id="brand" placeholder="브랜드명" required>
+    </div>
+
+    <div class="col-md-3">
+      <input type="text" class="form-control" id="productName" placeholder="상품명" required>
+    </div>
+
+    <div class="col-md-2">
+      <input type="text" class="form-control" id="price" placeholder="가격(숫자만)" required>
+    </div>
+
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary">저장 후 목록으로</button>
+    </div>
+  </form>
+
+  <script>
+    const STORAGE_KEY = 'products';
+
+    document.getElementById('addProductForm').addEventListener('submit', e => {
+        e.preventDefault();
+        
+        const category = document.getElementById('category').value;
+        const brand = document.getElementById('brand').value.trim(); 
+        const product = document.getElementById('productName').value.trim();
+        // >>>>> /[^\d]/,g '' <<<< 이거 찾아내는데 꽤 오래 걸렸네용..
+        const price = Number(document.getElementById('price'). value.replace(/[^\d]/g,''));
+
+        const items = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        items.push({category, brand, product, price});
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+
+        location.href = 'index.html';
+    })
+
+  </script>
+</body>
+</html>

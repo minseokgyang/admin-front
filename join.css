@@ -1,0 +1,13 @@
+body{
+    background-color: bisque;
+}
+.card{
+    border-radius: 10px;
+}
+.form-label{
+    font-weight: 500;
+}
+small{
+    display: block;
+    margin-top: 5px;
+}
